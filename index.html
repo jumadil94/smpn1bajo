@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id" data-school-theme="classic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Portal Resmi SMP Negeri 1 Bajo — Profil, Perangkat Sekolah, Pengumuman, dan Berita." />
+  <title>SMP Negeri 1 Bajo — Portal Resmi Sekolah</title>
+
+  <!-- PWA Manifest & Apple Touch Icon -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       STICKY RESPONSIVE NAVBAR
+       ========================================================= -->
+  <header id="mainNavbar" class="navbar navbar-expand-lg sticky-top school-navbar py-3">
+    <div class="container">
+      <a href="#beranda" class="navbar-brand d-flex align-items-center gap-3 m-0">
+        <span class="brand-crest d-inline-flex align-items-center justify-content-center">
+          <i class="bi bi-mortarboard-fill"></i>
+        </span>
+        <div>
+          <div class="brand-title fw-bold lh-1">SMP Negeri 1 Bajo</div>
+          <small class="brand-subtitle d-block">Unggul • Berkarakter • Berdaya Saing</small>
+        </div>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Buka Navigasi">
+        <i class="bi bi-list fs-2 navbar-toggler-icon-custom"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav mx-auto mb-3 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#profil">Profil Sekolah</a></li>
+          <li class="nav-item"><a class="nav-link" href="#perangkat">Perangkat Sekolah</a></li>
+          <li class="nav-item"><a class="nav-link" href="#informasi">Pengumuman & Berita</a></li>
+        </ul>
+
+        <!-- Theme Switcher + PWA Install Button -->
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="theme-pill-group d-inline-flex align-items-center p-1 rounded-pill" role="group" aria-label="Pilih Tema">
+            <button type="button" class="btn btn-theme active" data-theme-value="classic">Classic</button>
+            <button type="button" class="btn btn-theme" data-theme-value="sand">Sand</button>
+            <button type="button" class="btn btn-theme" data-theme-value="pine">Pine</button>
+          </div>
+
+          <!-- Muncul otomatis saat browser mendukung instalasi PWA -->
+          <button id="installPwaBtn" type="button" class="btn btn-outline-accent rounded-pill px-3 py-1 fw-semibold d-none align-items-center gap-1">
+            <i class="bi bi-download"></i>
+            <span>Install App</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. FULL-LAYER HERO SHOWCASE
+       ========================================================= -->
+  <section id="beranda" class="school-hero-stage position-relative overflow-hidden">
+    <div id="bgLayer" class="layer-bg"></div>
+    <div class="layer-editorial-overlay"></div>
+    <div class="layer-radial-glow"></div>
+
+    <!-- Watermark -->
+    <div class="layer-watermark d-flex justify-content-center align-items-center">
+      <span id="watermarkText" class="watermark-word">SAINS & RISET</span>
+    </div>
+
+    <!-- Center Student Cutout -->
+    <div id="characterLayer" class="layer-character d-flex justify-content-center align-items-end">
+      <img id="characterImg" src="assets/student-sains.png" alt="Siswa Berprestasi" class="character-cutout" draggable="false" />
+    </div>
+
+    <!-- Hero Foreground UI -->
+    <div class="layer-ui container h-100 d-flex flex-column justify-content-end pb-5 position-relative z-3">
+      <div class="row align-items-end justify-content-between g-4">
+        <div class="col-lg-5">
+          <div id="contentWrapper" class="content-reveal">
+            <div class="d-inline-flex align-items-center gap-2 pillar-badge mb-3">
+              <span class="badge-indicator"></span>
+              <span id="pillarCategory">PILAR AKADEMIK 01</span>
+            </div>
+            <h1 id="pillarTitle" class="editorial-title mb-3">Sains & Riset Terapan</h1>
+            <p id="pillarDesc" class="editorial-desc mb-4"></p>
+
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <a href="#informasi" class="btn btn-primary-school rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2">
+                <span>Info PPDB & Berita</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+              <div class="d-inline-flex align-items-center gap-2">
+                <button id="prevBtn" class="btn btn-nav-circle" aria-label="Sebelumnya"><i class="bi bi-chevron-left"></i></button>
+                <button id="nextBtn" class="btn btn-nav-circle" aria-label="Berikutnya"><i class="bi bi-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 d-none d-md-block">
+          <div class="editorial-stat-card p-4 rounded-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="stat-label text-uppercase">Capaian Unggulan</span>
+              <span id="statYear" class="stat-year">2026</span>
+            </div>
+            <div id="statMetric" class="stat-metric fw-bold mb-1">42 Medali Nasional</div>
+            <p id="statNote" class="stat-note small mb-0"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillar Dots -->
+    <div id="heroDots" class="hero-bottom-dots position-absolute bottom-0 start-50 translate-middle-x mb-3 z-3 d-flex gap-2"></div>
+  </section>
+
+  <!-- =========================================================
+       2. PROFIL SEKOLAH & SAMBUTAN KEPALA SEKOLAH
+       ========================================================= -->
+  <section id="profil" class="section-block py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6" data-reveal="fade-up">
+          <span class="section-eyebrow">PROFIL INSTITUSI</span>
+          <h2 class="section-heading mt-2 mb-3">Membangun Generasi Cendekia, Kreatif, dan Berintegritas</h2>
+          <p class="section-text mb-4">
+            SMA Unggulan Nusantara berdiri dengan komitmen memadukan kurikulum nasional berbasis riset, literasi digital, serta pembentukan karakter kebangsaan. Didukung fasilitas laboratorium modern dan tenaga pendidik tersertifikasi.
+          </p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-4">
+              <div class="metric-box p-3 rounded-4 text-center">
+                <div class="metric-value fw-bold">A</div>
+                <div class="metric-caption small">Akreditasi Unggul</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="metric-box p-3 rounded-4 text-center">
+                <div class="metric-value fw-bold">96%</div>
+                <div class="metric-caption small">Lolos PTN & LN</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="metric-box p-3 rounded-4 text-center">
+                <div class="metric-value fw-bold">28+</div>
+                <div class="metric-caption small">Ekstrakurikuler</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-reveal="fade-up" data-reveal-delay="120">
+          <div class="principal-quote-card p-4 p-md-5 rounded-4 position-relative">
+            <i class="bi bi-quote quote-watermark"></i>
+            <p class="fst-italic fs-5 mb-4 position-relative z-1">
+              “Pendidikan bukan sekadar mengisi ruang kelas dengan teori, melainkan menyalakan rasa ingin tahu agar setiap peserta didik berani berkarya dan memberi manfaat bagi masyarakat.”
+            </p>
+            <div class="d-flex align-items-center gap-3 position-relative z-1">
+              <div class="avatar-circle fw-bold">AF</div>
+              <div>
+                <div class="fw-bold">Dr. Andi Xxxxxxxx Yyyyy, M.Pd., SS</div>
+                <small class="section-text">Kepala SMP Negeri 1 Bajo</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. PERANGKAT SEKOLAH (PIMPINAN, GURU, TENDIK)
+       ========================================================= -->
+  <section id="perangkat" class="section-block section-alt py-5">
+    <div class="container py-lg-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5" data-reveal="fade-up">
+        <div>
+          <span class="section-eyebrow">STRUKTUR & PENDIDIK</span>
+          <h2 class="section-heading mt-2 mb-0">Perangkat Sekolah</h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div id="staffFilterGroup" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter Perangkat Sekolah">
+          <button type="button" class="btn btn-filter active" data-staff-filter="all">Semua</button>
+          <button type="button" class="btn btn-filter" data-staff-filter="pimpinan">Pimpinan (Kepsek & Wakasek)</button>
+          <button type="button" class="btn btn-filter" data-staff-filter="guru">Dewan Guru</button>
+          <button type="button" class="btn btn-filter" data-staff-filter="tendik">Tenaga Kependidikan</button>
+        </div>
+      </div>
+
+      <div id="staffGrid" class="row g-4">
+        <!-- Di-render dinamis oleh app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. PENGUMUMAN & BERITA TERKINI
+       ========================================================= -->
+  <section id="informasi" class="section-block py-5">
+    <div class="container py-lg-4">
+      <div class="row g-5">
+        
+        <!-- Kolom Kiri: Pengumuman Resmi -->
+        <div class="col-lg-5" data-reveal="fade-up">
+          <span class="section-eyebrow">PAPAN INFORMASI</span>
+          <h2 class="section-heading mt-2 mb-4">Pengumuman Sekolah</h2>
+
+          <div id="announcementList" class="d-flex flex-column gap-3">
+            <!-- Di-render dinamis oleh app.js -->
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Berita & Kegiatan -->
+        <div class="col-lg-7" data-reveal="fade-up" data-reveal-delay="120">
+          <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+              <span class="section-eyebrow">KABAR KAMPUS</span>
+              <h2 class="section-heading mt-2 mb-0">Berita & Prestasi</h2>
+            </div>
+          </div>
+
+          <div id="newsGrid" class="row g-4">
+            <!-- Di-render dinamis oleh app.js -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="school-footer py-4 border-top">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
+      <div>© 2026 SMP Negeri 1 Bajo. Seluruh Hak Cipta Dilindungi.</div>
+      <div class="d-flex gap-4">
+        <a href="#beranda" class="footer-link">Beranda</a>
+        <a href="#profil" class="footer-link">Profil</a>
+        <a href="#perangkat" class="footer-link">Perangkat Sekolah</a>
+        <a href="#informasi" class="footer-link">Pengumuman</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detail (Untuk Berita / Profil Guru) -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="modalTitle">Detail</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="modalSubtitle" class="small text-muted mb-2"></div>
+          <p id="modalContent" class="mb-0"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data/school-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
